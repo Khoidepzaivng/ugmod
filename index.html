@@ -1,0 +1,980 @@
+<html lang="vi">
+ <head> 
+  <meta charset="UTF-8"> 
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+  <title>Ugphone mod (skid turbolite cracked)</title> 
+  <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f5f5f5;
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+        }
+
+        .container {
+            width: 90%;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .dropdown {
+            display: flex;
+            align-items: center;
+            background: rgba(0, 0, 0, 0.05);
+            padding: 10px 15px;
+            border-radius: 10px;
+            cursor: pointer;
+        }
+
+        .dropdown span {
+            margin-right: 10px;
+            font-weight: 500;
+        }
+
+        .search-icon {
+            width: 24px;
+            height: 24px;
+            cursor: pointer;
+        }
+
+        .content {
+            margin-bottom: 100px;
+        }
+
+        .devices-grid {
+            display: flex;
+            gap: 30px;
+            overflow-x: auto;
+            padding: 20px 0;
+            -webkit-overflow-scrolling: touch;
+            justify-content: flex-start;
+        }
+
+        .device-card {
+            background: url('https://meolazy.github.io/xPro/launcher_2.jpg') no-repeat center center, linear-gradient(to bottom, rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 0.8));
+            background-size: cover, cover;
+            background-blend-mode: overlay;
+            border-radius: 20px;
+            padding: 30px 20px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.3s ease;
+            flex: 0 0 auto;
+            width: 200px;
+            height: 400px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .device-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .device-card-content {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .device-title {
+            background: #ff69b4;
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            display: inline-block;
+        }
+
+        .device-icon {
+            width: 80px;
+            height: 80px;
+            background: rgba(255, 255, 255, 0.7);
+            border-radius: 15px;
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .device-icon img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 15px;
+        }
+
+        .device-button {
+            background: #ff69b4;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 20px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s ease;
+            width: 100px;
+        }
+
+        .device-button:hover {
+            background: #e91e63;
+        }
+
+        .toolbar-actions {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .toolbar-btn {
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            padding: 10px;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: background 0.3s ease;
+            color: #666;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-size: 20px 20px;
+            background-repeat: no-repeat;
+            background-position: center;
+        }
+
+        .toolbar-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        .refresh-btn {
+            background-image: url('https://i.imgur.com/j1NXC8M.png');
+        }
+
+        .filter-btn {
+            background-image: url('https://i.imgur.com/kyDgBFj.png');
+        }
+
+        .more-btn {
+            background-image: url('https://i.imgur.com/8Wz13t3.png');
+        }
+
+        .toolbar-text {
+            font-size: 12px;
+            color: #666;
+            text-align: center;
+            margin-top: 5px;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 15px 0;
+            border-top: 1px solid rgba(0, 0, 0, 0.1);
+            display: flex;
+            justify-content: center;
+        }
+
+        .nav-container {
+            width: 90%;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            color: #666;
+            cursor: pointer;
+            transition: color 0.3s ease;
+            flex: 1;
+            text-align: center;
+        }
+
+        .nav-item.active {
+            color: #ff69b4;
+        }
+
+        .nav-item:hover {
+            color: #ff69b4;
+        }
+
+        .nav-icon {
+            width: 24px;
+            height: 24px;
+            margin-bottom: 5px;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .activate-windows {
+            position: fixed;
+            bottom: 100px;
+            right: 20px;
+            color: rgba(0, 0, 0, 0.3);
+            font-size: 14px;
+            text-align: right;
+        }
+
+        /* Additional styles for explore tab */
+        .tab-header {
+            width: 100%;
+            max-width: 500px;
+            position: relative;
+            display: flex;
+            background: white;
+            border-radius: 14px 14px 0 0;
+            overflow: hidden;
+            margin: 0 auto -8px auto;
+        }
+
+        .tab-header div {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 10px 0;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.1s ease;
+            font-size: 12px;
+        }
+
+        .tab-header .active {
+            color: black;
+            font-size: 14px;
+        }
+
+        .tab-header .inactive {
+            color: #aaa;
+        }
+
+        .tab-header img {
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 40px;
+            height: 100%;
+            border-radius: 0 14px 0 0;
+        }
+
+        .video-card {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 0 0 rgba(0, 0, 0, 0.0);
+            overflow: hidden;
+            width: 100%;
+            max-width: 500px;
+            aspect-ratio: 16 / 9;
+            position: relative;
+            margin: 0 auto;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .video-card iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+            position: absolute;
+            top: 0;
+            left: 0;
+        }
+
+        .image-placeholder {
+            width: 100%;
+            max-width: 500px;
+            min-height: 100px;
+            background: #f0f0f0;
+            border: 2px dashed #ccc;
+            border-radius: 12px;
+            margin: 20px auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #666;
+            font-size: 14px;
+            text-align: center;
+        }
+
+        .image-placeholder img {
+            max-width: 100%;
+            max-height: 300px;
+            object-fit: contain;
+            border-radius: 12px;
+        }
+
+        /* Styles for home tab */
+        .home-container {
+            text-align: center;
+            padding: 20px;
+            background: #fff;
+            border-radius: 15px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .home-title {
+            font-size: 28px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        .home-subtitle {
+            font-size: 16px;
+            color: #666;
+            margin-bottom: 20px;
+        }
+
+        .home-button {
+            background: #ff69b4;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 25px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s ease;
+            margin: 10px 0;
+            display: inline-block;
+        }
+
+        .home-button:hover {
+            background: #e91e63;
+        }
+
+        .home-invite {
+            background: #f0f0f0;
+            color: #333;
+            padding: 10px 20px;
+            border-radius: 10px;
+            margin: 10px 0;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .home-invite button {
+            background: #ff9800;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 5px;
+            color: white;
+            font-size: 12px;
+            cursor: pointer;
+        }
+
+        .home-social {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .home-social a {
+            color: #666;
+            text-decoration: none;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .home-social a:hover {
+            color: #ff69b4;
+        }
+
+        .home-links {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .home-links a {
+            color: #666;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .home-links a:hover {
+            color: #ff69b4;
+        }
+    </style> 
+ </head> 
+ <body> 
+  <div class="container"> 
+   <div class="header"> 
+    <div class="dropdown"> 
+     <span>Tất cả thiết bị</span> 
+     <span>▼</span> 
+    </div> 
+    <div class="search-icon"></div> 
+   </div> 
+   <div id="vpn-tab" class="tab-content active"> 
+    <div class="devices-grid"> 
+     <div class="device-card"> 
+      <div class="device-card-content"> 
+       <div class="device-title">
+        Thiết Bị VPN App Launcher V3
+       </div> 
+       <div class="device-icon"> 
+        <img src="https://imagur.org/i/DHYKWPpB" alt="VPN V3 Icon"> 
+       </div> 
+       <button class="device-button" onclick="window.open('https://testdrive-int2.now.gg/apps/uncube/7074/now.html', '_blank')">Vào Chơi</button> 
+      </div> 
+     </div> 
+     <div class="device-card"> 
+      <div class="device-card-content"> 
+       <div class="device-title">
+        Thiết Bị VPN App Launcher V2
+       </div> 
+       <div class="device-icon"> 
+        <img src="https://imagur.org/i/DHYKWPpB" alt="VPN V2 Icon"> 
+       </div> 
+       <button class="device-button" onclick="window.open('https://now.gg/apps/uncube/10005/now.html', '_blank')">Vào Chơi</button> 
+      </div> 
+     </div> 
+     <div class="device-card"> 
+      <div class="device-card-content"> 
+       <div class="device-title">
+        Thiết Bị VPN Nhiều Game
+       </div> 
+       <div class="device-icon"> 
+        <img src="https://imagur.org/i/BACcJNQ1" alt="Game Icon"> 
+       </div> 
+       <button class="device-button" onclick="window.open('https://now.gg/apps/aptoide/5874/aptoide.html', '_blank')">Vào Chơi</button> 
+      </div> 
+     </div> 
+     <div class="device-card"> 
+      <div class="device-card-content"> 
+       <div class="device-title">
+        Thiết Bị VPN Roblox
+       </div> 
+       <div class="device-icon"> 
+        <img src="https://imagur.org/i/vTFX7eEV" alt="Roblox Icon"> 
+       </div> 
+       <button class="device-button" onclick="window.open('https://mathstutor.life/apps/roblox-corporation/5349/roblox.html', '_blank')">Vào Chơi</button> 
+      </div> 
+     </div> 
+     <div class="device-card"> 
+      <div class="device-card-content"> 
+       <div class="device-title">
+        Thiết Bị VPN App Launcher
+       </div> 
+       <div class="device-icon"> 
+        <img src="https://imagur.org/i/DHYKWPpB" alt="Launcher Icon"> 
+       </div> 
+       <button class="device-button" onclick="window.open('https://now.gg/apps/cognosphere-pte-ltd-/7074/genshin-impact.html', '_blank')">Vào Chơi</button> 
+      </div> 
+     </div> 
+     <div class="device-card"> 
+      <div class="device-card-content"> 
+       <div class="device-title">
+        Thiết Bị VPN GTA 6 Trailer
+       </div> 
+       <div class="device-icon"> 
+        <img src="https://imagur.org/i/RdbEUm6x" alt="GTA 6 Icon"> 
+       </div> 
+       <button class="device-button" onclick="window.open('https://now.gg/apps/rohit-gaming-studio/8822/indian-bikes-driving-3d.html', '_blank')">Vào Chơi</button> 
+      </div> 
+     </div> 
+     <div class="device-card"> 
+      <div class="device-card-content"> 
+       <div class="device-title">
+        Thiết Bị VPN Blox Fruit
+       </div> 
+       <div class="device-icon"> 
+        <img src="https://imagur.org/i/HrxTMJLj" alt="Blox Fruit Icon"> 
+       </div> 
+       <button class="device-button" onclick="window.open('https://now.gg/apps/Blox-fruit/19901/Blox-fruit.html', '_blank')">Vào Chơi</button> 
+      </div> 
+     </div> 
+     <div class="device-card"> 
+      <div class="device-card-content"> 
+       <div class="device-title">
+        Thiết Bị VPN Genshin Inpact
+       </div> 
+       <div class="device-icon"> 
+        <img src="https://imagur.org/i/GJ6WlKgv" alt="Genshin Impact Icon"> 
+       </div> 
+       <button class="device-button" onclick="window.open('https://now.gg/apps/cognosphere-pte-ltd-/1773/genshin-impact.html', '_blank')">Vào Chơi</button> 
+      </div> 
+     </div> 
+     <div class="device-card"> 
+      <div class="device-card-content"> 
+       <div class="device-title">
+        Thiết Bị VPN Discord
+       </div> 
+       <div class="device-icon"> 
+        <img src="https://imagur.org/i/NJ3uIoWp" alt="Discord Icon"> 
+       </div> 
+       <button class="device-button" onclick="window.open('https://now.gg/apps/discord-inc-/1430/discord-talk-chat-hang-out.html', '_blank')">Vào Chơi</button> 
+      </div> 
+     </div> 
+     <div class="device-card"> 
+      <div class="device-card-content"> 
+       <div class="device-title">
+        Thiết Bị VPN Stumble
+       </div> 
+       <div class="device-icon"> 
+        <img src="https://imagur.org/i/zwxJTp0a" alt="Stumble Icon"> 
+       </div> 
+       <button class="device-button" onclick="window.open('https://now.gg/apps/a/10011/b.html', '_blank')">Vào Chơi</button> 
+      </div> 
+     </div> 
+     <div class="device-card"> 
+      <div class="device-card-content"> 
+       <div class="device-title">
+        Thiết Bị VPN Call Of Duty
+       </div> 
+       <div class="device-icon"> 
+        <img src="https://imagur.org/i/rMYwJ5pe" alt="Call of Duty Icon"> 
+       </div> 
+       <button class="device-button" onclick="window.open('https://now.gg/apps/a/10008/b.html', '_blank')">Vào Chơi</button> 
+      </div> 
+     </div> 
+     <div class="device-card"> 
+      <div class="device-card-content"> 
+       <div class="device-title">
+        Soon
+       </div> 
+       <div class="device-icon"> 
+        <img src="https://imagur.org/i/placeholder" alt="Free Fire Icon"> 
+       </div> 
+       <button class="device-button" onclick="window.open('https://nguvailon.great-site.net', '_blank')">Vào Chơi</button> 
+      </div> 
+     </div> 
+     <div class="device-card"> 
+      <div class="device-card-content"> 
+       <div class="device-title">
+        Soon
+       </div> 
+       <div class="device-icon"> 
+        <img src="https://imagur.org/i/placeholder" alt="PUBG Mobile Icon"> 
+       </div> 
+       <button class="device-button" onclick="window.open('https://nguvailon.great-site.net', '_blank')">Vào Chơi</button> 
+      </div> 
+     </div> 
+     <div class="device-card"> 
+      <div class="device-card-content"> 
+       <div class="device-title">
+        Soon
+       </div> 
+       <div class="device-icon"> 
+        <img src="https://imagur.org/i/placeholder" alt="Among Us Icon"> 
+       </div> 
+       <button class="device-button" onclick="window.open('https://nguvailon.great-site.net', '_blank')">Vào Chơi</button> 
+      </div> 
+     </div> 
+     <div class="device-card"> 
+      <div class="device-card-content"> 
+       <div class="device-title">
+        Soon
+       </div> 
+       <div class="device-icon"> 
+        <img src="https://imagur.org/i/placeholder" alt="Minecraft Icon"> 
+       </div> 
+       <button class="device-button" onclick="window.open('https://nguvailon.great-site.net', '_blank')">Vào Chơi</button> 
+      </div> 
+     </div> 
+     <div class="device-card"> 
+      <div class="device-card-content"> 
+       <div class="device-title">
+        Soon
+       </div> 
+       <div class="device-icon"> 
+        <img src="https://imagur.org/i/placeholder" alt="Fortnite Icon"> 
+       </div> 
+       <button class="device-button" onclick="window.open('https://nguvailon.great-site.net', '_blank')">Vào Chơi</button> 
+      </div> 
+     </div> 
+     <div class="device-card"> 
+      <div class="device-card-content"> 
+       <div class="device-title">
+        Soon
+       </div> 
+       <div class="device-icon"> 
+        <img src="https://imagur.org/i/placeholder" alt="Apex Legends Icon"> 
+       </div> 
+       <button class="device-button" onclick="window.open('https://nguvailon.great-site.net', '_blank')">Vào Chơi</button> 
+      </div> 
+     </div> 
+     <div class="device-card"> 
+      <div class="device-card-content"> 
+       <div class="device-title">
+        SOon
+       </div> 
+       <div class="device-icon"> 
+        <img src="https://imagur.org/i/placeholder" alt="Valorant Icon"> 
+       </div> 
+       <button class="device-button" onclick="window.open('https://nguvailon.great-site.net', '_blank')">Vào Chơi</button> 
+      </div> 
+     </div> 
+     <div class="device-card"> 
+      <div class="device-card-content"> 
+       <div class="device-title">
+        Soon
+       </div> 
+       <div class="device-icon"> 
+        <img src="https://imagur.org/i/placeholder" alt="League of Legends Icon"> 
+       </div> 
+       <button class="device-button" onclick="window.open('https://nguvailon.great-site.net', '_blank')">Vào Chơi</button> 
+      </div> 
+     </div> 
+    </div> 
+    <div class="toolbar-actions"> 
+     <div> 
+      <button class="toolbar-btn refresh-btn"></button> 
+      <div class="toolbar-text">
+       Làm mới
+      </div> 
+     </div> 
+     <div> 
+      <button class="toolbar-btn filter-btn"></button> 
+      <div class="toolbar-text">
+       Gia hạn
+      </div> 
+     </div> 
+     <div> 
+      <button class="toolbar-btn more-btn"></button> 
+      <div class="toolbar-text">
+       Thêm
+      </div> 
+     </div> 
+    </div> 
+   </div> 
+   <div id="pro-tab" class="tab-content"> 
+    <div class="devices-grid"> 
+     <div class="device-card"> 
+      <div class="device-card-content"> 
+       <div class="device-title">
+        Thiết Bị Pro Cluster Unlimited
+       </div> 
+       <div class="device-icon"> 
+        <img src="https://imagur.org/i/ailgoer6" alt="Cluster Icon"> 
+       </div> 
+       <button class="device-button" onclick="window.open('https://ugmod.page.gd/b', '_blank')">Vào Chơi</button> 
+      </div> 
+     </div> 
+     <div class="device-card"> 
+      <div class="device-card-content"> 
+       <div class="device-title">
+        Thiết Bị Pro Android Lite
+       </div> 
+       <div class="device-icon"> 
+        <img src="https://imagur.org/i/wGWiSmfN" alt="Android Icon"> 
+       </div> 
+       <button class="device-button" onclick="window.open('https://www.uptoplay.net/runapk/create-androidapkxx.php', '_blank')">Vào Chơi</button> 
+      </div> 
+     </div> 
+     <div class="device-card"> 
+      <div class="device-card-content"> 
+       <div class="device-title">
+        Thiết Bị Pro Meo Meo Bullet
+       </div> 
+       <div class="device-icon"> 
+        <img src="https://imagur.org/i/PrZ0kmvh" alt="Meo Avatar"> 
+       </div> 
+       <button class="device-button" onclick="window.open('https://testdrive-int1.now.gg/apps/pokelabo-inc/5139/assault-lily-last-bullet.html', '_blank')">Vào Chơi</button> 
+      </div> 
+     </div> 
+     <div class="device-card"> 
+      <div class="device-card-content"> 
+       <div class="device-title">
+        Thiết Bị Pro Devil May Cry
+       </div> 
+       <div class="device-icon"> 
+        <img src="https://imagur.org/i/4tQUl5rj" alt="Devil May Cry Icon"> 
+       </div> 
+       <button class="device-button" onclick="window.open('https://now.gg/apps/yunchang-technology-hong-kong-limited/10545/pr/', '_blank')">Vào Chơi</button> 
+      </div> 
+     </div> 
+     <div class="device-card"> 
+      <div class="device-card-content"> 
+       <div class="device-title">
+        Thiết Bị Pro Shadow Fight
+       </div> 
+       <div class="device-icon"> 
+        <img src="https://imagur.org/i/U9iy6dfh" alt="Shadow Fight Icon"> 
+       </div> 
+       <button class="device-button" onclick="window.open('https://now.gg/apps/nekki/8861/shadow-fight-3.html', '_blank')">Vào Chơi</button> 
+      </div> 
+     </div> 
+     <div class="device-card"> 
+      <div class="device-card-content"> 
+       <div class="device-title">
+        Thiết bị Terrarum
+       </div> 
+       <div class="device-icon"> 
+        <img src="https://imagur.org/i/dqDCE7tp" alt="Pro Elite Icon"> 
+       </div> 
+       <button class="device-button" onclick="window.open('https://ugmod.page.gd/c', '_blank')">Vào Chơi</button> 
+      </div> 
+     </div> 
+     <div class="device-card"> 
+      <div class="device-card-content"> 
+       <div class="device-title">
+        Thiết bị Dragon
+       </div> 
+       <div class="device-icon"> 
+        <img src="https://imagur.org/i/NlDdYwnH" alt="Pro Speed Icon"> 
+       </div> 
+       <button class="device-button" onclick="window.open('https://ugmod.page.gd/d', '_blank')">Vào Chơi</button> 
+      </div> 
+     </div> 
+     <div class="device-card"> 
+      <div class="device-card-content"> 
+       <div class="device-title">
+        Thiết bị Nebula
+       </div> 
+       <div class="device-icon"> 
+        <img src="https://cdn.now.gg/assets-opt/_next/image?url=https%3A%2F%2Fcdn.now.gg%2Fassets-opt%2F_next%2Fimage%3Furl%3Dhttps%253A%252F%252Fcdn.now.gg%252Fapps-content%252F8706%252Ficon%252Fnexus-nebula-echoes.png%26w%3D256%26q%3D80&amp;w=1440&amp;q=70" alt="Pro Gamer Icon"> 
+       </div> 
+       <button class="device-button" onclick="window.open('https://ugmod.page.gd/e', '_blank')">Vào Chơi</button> 
+      </div> 
+     </div> 
+     <div class="device-card"> 
+      <div class="device-card-content"> 
+       <div class="device-title">
+        Thiết bị ancient
+       </div> 
+       <div class="device-icon"> 
+        <img src="https://cdn.now.gg/apps-content/10382/icon/ancient-seal-the-exorcist.png" alt="Pro Ultimate Icon"> 
+       </div> 
+       <button class="device-button" onclick="window.open('https:/ugmod.page.gd/f', '_blank')">Vào Chơi</button> 
+      </div> 
+     </div> 
+     <div class="device-card"> 
+      <div class="device-card-content"> 
+       <div class="device-title">
+        soon
+       </div> 
+       <div class="device-icon"> 
+        <img src="https://imagur.org/i/placeholder" alt="Cyberpunk Icon"> 
+       </div> 
+       <button class="device-button" onclick="window.open('https://nguvailon.great-site.net', '_blank')">Vào Chơi</button> 
+      </div> 
+     </div> 
+     <div class="device-card"> 
+      <div class="device-card-content"> 
+       <div class="device-title">
+        Soon
+       </div> 
+       <div class="device-icon"> 
+        <img src="https://imagur.org/i/placeholder" alt="Stardew Valley Icon"> 
+       </div> 
+       <button class="device-button" onclick="window.open('https://nguvailon.great-site.net', '_blank')">Vào Chơi</button> 
+      </div> 
+     </div> 
+     <div class="device-card"> 
+      <div class="device-card-content"> 
+       <div class="device-title">
+        soon
+       </div> 
+       <div class="device-icon"> 
+        <img src="https://imagur.org/i/placeholder" alt="Hollow Knight Icon"> 
+       </div> 
+       <button class="device-button" onclick="window.open('https://nguvailon.great-site.net', '_blank')">Vào Chơi</button> 
+      </div> 
+     </div> 
+     <div class="device-card"> 
+      <div class="device-card-content"> 
+       <div class="device-title">
+        soon
+       </div> 
+       <div class="device-icon"> 
+        <img src="https://imagur.org/i/placeholder" alt="Overwatch Icon"> 
+       </div> 
+       <button class="device-button" onclick="window.open('https://nguvailon.great-site.net', '_blank')">Vào Chơi</button> 
+      </div> 
+     </div> 
+     <div class="device-card"> 
+      <div class="device-card-content"> 
+       <div class="device-title">
+        soon
+       </div> 
+       <div class="device-icon"> 
+        <img src="https://imagur.org/i/placeholder" alt="Dota 2 Icon"> 
+       </div> 
+       <button class="device-button" onclick="window.open('https://nguvailon.great-site.net', '_blank')">Vào Chơi</button> 
+      </div> 
+     </div> 
+     <div class="device-card"> 
+      <div class="device-card-content"> 
+       <div class="device-title">
+        soon
+       </div> 
+       <div class="device-icon"> 
+        <img src="https://imagur.org/i/placeholder" alt="Rocket League Icon"> 
+       </div> 
+       <button class="device-button" onclick="window.open('https://nguvailon.great-site.net', '_blank')">Vào Chơi</button> 
+      </div> 
+     </div> 
+     <div class="device-card"> 
+      <div class="device-card-content"> 
+       <div class="device-title">
+        soon
+       </div> 
+       <div class="device-icon"> 
+        <img src="https://imagur.org/i/placeholder" alt="Fall Guys Icon"> 
+       </div> 
+       <button class="device-button" onclick="window.open('https://nguvailon.great-site.net', '_blank')">Vào Chơi</button> 
+      </div> 
+     </div> 
+     <div class="device-card"> 
+      <div class="device-card-content"> 
+       <div class="device-title">
+        soon
+       </div> 
+       <div class="device-icon"> 
+        <img src="https://imagur.org/i/placeholder" alt="Genshin Pro Icon"> 
+       </div> 
+       <button class="device-button" onclick="window.open('https://nguvailon.great-site.net', '_blank')">Vào Chơi</button> 
+      </div> 
+     </div> 
+    </div> 
+    <div class="toolbar-actions"> 
+     <div> 
+      <button class="toolbar-btn refresh-btn"></button> 
+      <div class="toolbar-text">
+       Làm mới
+      </div> 
+     </div> 
+     <div> 
+      <button class="toolbar-btn filter-btn"></button> 
+      <div class="toolbar-text">
+       Gia hạn
+      </div> 
+     </div> 
+     <div> 
+      <button class="toolbar-btn more-btn"></button> 
+      <div class="toolbar-text">
+       Thêm
+      </div> 
+     </div> 
+    </div> 
+   </div> 
+   <div id="explore-tab" class="tab-content"> 
+    <div class="tab-header"> 
+     <div id="explore-tab1" class="active" onclick="switchExploreTab(1)">
+      Hướng Dẫn Sử Dụng
+     </div> 
+     <div id="explore-tab2" class="inactive" onclick="switchExploreTab(2)">
+      Hướng Dẫn Treo
+     </div> 
+     <img src="https://meolazy.github.io/xPro/red.png" alt="tab highlight"> 
+    </div> 
+    <div class="container" style="background: white; text-align: center;"> 
+     <div class="video-card"> 
+      <iframe id="exploreVideoFrame" src="https://www.youtube.com/embed/fx6_dCtGwag" allowfullscreen></iframe> 
+     </div> 
+     <div class="image-placeholder"> 
+      <img src="https://imagur.org/i/EVAFnStw" alt="Custom Image" id="customImage"> 
+     </div> 
+    </div> 
+   </div> 
+   <div id="home-tab" class="tab-content"> 
+    <div class="home-container"> 
+     <div class="home-title">
+      Welcome to Ugphone Mod
+     </div> 
+     <div class="home-subtitle">
+      Experience the best gaming with TunoQac
+     </div> 
+     <button class="home-button">Start Playing Now</button> 
+     <div class="home-invite">
+       Invite Friends 
+      <button>Share Link</button> 
+     </div> 
+     <div class="home-social"> 
+      <a href="#">📱 Discord</a> 
+      <a href="#">📺 YouTube</a> 
+     </div> 
+     <div class="home-links"> 
+      <a href="#">Privacy Policy</a> 
+      <a href="#">Terms of Service</a> 
+     </div> 
+    </div> 
+   </div> 
+  </div> 
+  <div class="bottom-nav"> 
+   <div class="nav-container"> 
+    <div class="nav-item active" onclick="switchTab('vpn')"> 
+     <div class="nav-icon" style="background-image: url('https://imagur.org/i/z4i1erEt');"></div> 
+     <div class="nav-text">
+      Thiết Bị VPN
+     </div> 
+    </div> 
+    <div class="nav-item" onclick="switchTab('pro')"> 
+     <div class="nav-icon" style="background-image: url('https://imagur.org/i/Zps6F2vU');"></div> 
+     <div class="nav-text">
+      Thiết Bị Pro
+     </div> 
+    </div> 
+    <div class="nav-item" onclick="switchTab('explore')"> 
+     <div class="nav-icon" style="background-image: url('https://imagur.org/i/auSt4hns');"></div> 
+     <div class="nav-text">
+      Khám Phá
+     </div> 
+    </div> 
+    <div class="nav-item" onclick="switchTab('home')"> 
+     <div class="nav-icon" style="background-image: url('https://imagur.org/i/vYwFHk0A');"></div> 
+     <div class="nav-text">
+      Home
+     </div> 
+    </div> 
+   </div> 
+  </div> 
+  <div class="activate-windows"> 
+   <br> 
+   <br> 
+  </div> 
+ </body>
+</html>
